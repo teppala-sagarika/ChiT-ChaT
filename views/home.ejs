@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WhatsApp-style Join — Chat Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --wa-green: #25D366;
+            --wa-dark: #075E54;
+            --bg: #f2f5f1;
+            --card: #ffffff;
+            --muted: #8a8f8a;
+            --glass: rgba(255, 255, 255, 0.65);
+            --radius: 14px;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%;
+            background: linear-gradient(180deg, var(--bg), #e9f1ea);
+            margin: 0
+        }
+        
+        .container {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 32px;
+            align-items: center;
+            justify-items: center;
+            padding: 48px;
+        }
+        /* Left - hero */
+        
+        .hero {
+            width: 100%;
+            max-width: 720px;
+            padding: 36px;
+            border-radius: var(--radius);
+            background: transparent;
+        }
+        
+        .app-bar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--wa-green), var(--wa-dark));
+            color: white;
+            box-shadow: 0 6px 18px rgba(7, 94, 84, 0.12);
+        }
+        
+        .app-bar .logo {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08)
+        }
+        
+        .app-bar h1 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 700
+        }
+        
+        .hero h2 {
+            margin: 22px 0 8px;
+            font-size: 32px;
+            color: var(--wa-dark)
+        }
+        
+        .hero p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            max-width: 56ch
+        }
+        /* Right - join card */
+        
+        .join-card {
+            width: 100%;
+            max-width: 420px;
+            background: var(--card);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 10px 30px rgba(8, 60, 50, 0.08);
+        }
+        
+        .join-header {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+        
+        .avatar-demo {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--wa-green), #43b581);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: 700;
+            font-size: 24px
+        }
+        
+        .join-header h3 {
+            margin: 0;
+            font-size: 18px
+        }
+        
+        .join-header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+        
+        .form {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+        
+        label {
+            font-size: 13px;
+            color: #394c3f
+        }
+        
+        input[type=text],
+        input[type=search],
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #e8efe7;
+            background: linear-gradient(180deg, #fff, #fbfffc);
+            font-size: 15px;
+            outline: none
+        }
+        
+        input[type=text]:focus {
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.12);
+            border-color: var(--wa-green)
+        }
+        
+        .row {
+            display: flex;
+            gap: 10px
+        }
+        
+        .row .half {
+            flex: 1
+        }
+        
+        .btn-join {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, var(--wa-green), #2fbf59);
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 15px
+        }
+        
+        .btn-join:active {
+            transform: translateY(1px)
+        }
+        
+        .options {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 8px
+        }
+        
+        .small {
+            font-size: 13px;
+            color: var(--muted)
+        }
+        
+        .qr-box {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 10px;
+            background: var(--glass);
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+        
+        .qr {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(180deg, #fff, #f3f6f3);
+            border-radius: 8px;
+            display: grid;
+            place-items: center
+        }
+        
+        footer {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 12px
+        }
+        /* Responsive */
+        
+        @media (max-width:980px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 28px
+            }
+            footer {
+                padding-bottom: 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="app-bar" role="banner">
+                <div class="logo" aria-hidden>
+                    <!-- chat bubble icon -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <path d="M21 11.5C21 16.7467 16.9706 20.75 12 20.75C11.0104 20.75 10.0498 20.6242 9.13527 20.3863L5 21.75L6.03773 18.013C4.25093 16.591 3.25 14.1857 3.25 11.5C3.25 6.25328 7.27945 2.25 12.25 2.25C17.2205 2.25 21.25 6.25328 21.25 11.5H21Z" fill="white"/>
+          </svg>
+                </div>
+                <div>
+                    <h1>QuickChat</h1>
+                    <div style="font-size:12px;opacity:0.9">WhatsApp-themed lobby</div>
+                </div>
+            </div>
+
+            <h2 id="hero-title">Join your chat in seconds</h2>
+            <p>Create a display name, pick or create a room, and hop into the conversation. This landing page is styled to feel familiar — clean, fast, and mobile-first.</p>
+
+            <ul style="margin-top:18px;color:var(--muted);">
+                <li>Friendly green UI inspired by WhatsApp</li>
+                <li>Optional avatar & quick room creation</li>
+                <li>Accessible and responsive — works on mobile</li>
+            </ul>
+        </section>
+
+        <aside class="join-card" aria-labelledby="join-heading">
+            <div class="join-header">
+                <div class="avatar-demo" id="avatarPreview">C</div>
+                <div>
+                    <h3 id="join-heading">Enter the Chat Room</h3>
+
+                </div>
+            </div>
+
+            <div class="form" style="margin-top:18px;display:flex;flex-direction:column;gap:12px">
+                <button id="getStarted" class="btn-join">Get Started</button>
+            </div>
+
+
+            <button id="demoBtn" class="small" style="border:none;background:transparent;color:var(--wa-dark);cursor:pointer">Try demo</button>
+            </div>
+        </aside>
+
+        <footer>Made with ❤️ — WhatsApp-themed join page. Customize colors, icons or the redirect URL as needed.</footer>
+    </main>
+
+    <script>
+        const nameInput = document.getElementById('displayName');
+        const roomInput = document.getElementById('roomName');
+        const avatarPreview = document.getElementById('avatarPreview');
+        const emojiInput = document.getElementById('emoji');
+        const colorSelect = document.getElementById('color');
+
+        function updateAvatar() {
+            const name = nameInput.value.trim();
+            const emoji = emojiInput.value.trim();
+            const initial = emoji || (name ? name[0].toUpperCase() : 'C');
+            avatarPreview.textContent = initial.slice(0, 2);
+            // simple color mapping
+            const color = colorSelect.value;
+            const map = {
+                green: 'linear-gradient(135deg,#25D366,#43b581)',
+                teal: 'linear-gradient(135deg,#20c997,#17a2b8)',
+                blue: 'linear-gradient(135deg,#4aa3ff,#2b8cff)',
+                purple: 'linear-gradient(135deg,#9b59ff,#7e5bef)'
+            }
+            avatarPreview.style.background = map[color] || map.green;
+        }
+
+        nameInput.addEventListener('input', updateAvatar);
+        emojiInput.addEventListener('input', updateAvatar);
+        colorSelect.addEventListener('change', updateAvatar);
+
+        // submit handler: navigate to /chat.html with query params (you can change the target)
+        document.getElementById('getStarted').addEventListener('click', function() {
+            window.location.href = '/chats';
+        });
+        const name = nameInput.value.trim();
+        const room = roomInput.value.trim();
+        if (!name || !room) {
+            alert('Please enter both a display name and a room name.');
+            return;
+        }
+
+        // store locally (optional)
+        localStorage.setItem('quickchat_name', name);
+        localStorage.setItem('quickchat_room', room);
+
+        // build safe URL
+        const params = new URLSearchParams({
+            name,
+            room
+        });
+        // change /chat.html to your actual chat page path
+        window.location.href = '/chat.html?' + params.toString();
+
+        // demo button to prefill values quickly
+        document.getElementById('demoBtn').addEventListener('click', () => {
+            nameInput.value = 'Chinnu';
+            roomInput.value = 'demo-room';
+            emojiInput.value = '🙂';
+            colorSelect.value = 'green';
+            updateAvatar();
+        });
+
+        // init
+        (function() {
+            const storedName = localStorage.getItem('quickchat_name');
+            const storedRoom = localStorage.getItem('quickchat_room');
+            if (storedName) nameInput.value = storedName;
+            if (storedRoom) roomInput.value = storedRoom;
+            updateAvatar();
+        })();
+    </script>
+</body>
+
+</html>

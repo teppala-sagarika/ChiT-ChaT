@@ -1,0 +1,71 @@
+body {
+    background-color: rgb(9, 53, 42);
+    margin-left: 20px;
+}
+
+h3 {
+    color: white;
+}
+
+.heading {
+    position: sticky;
+    top: 0;
+    background-color: rgb(9, 53, 42);
+    height: 50px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#add {
+    border: 2px solid white;
+    border-radius: 25px;
+    padding: 5px;
+}
+
+.chatbox {
+    background-color: rgb(177, 247, 224);
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.msg {
+    background-color: aliceblue;
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 5px 15px;
+}
+
+#delete {
+    background-color: black;
+    color: rgb(90, 216, 90);
+    border: 2px solid black;
+    border-radius: 5px;
+    width: 70px;
+    height: 30px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#edit {
+    background-color: rgb(90, 216, 90);
+    color: black;
+    border: 2px solid black;
+    border-radius: 5px;
+    width: 70px;
+    height: 30px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.timestamp {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.modifyBtns {
+    display: inline;
+}

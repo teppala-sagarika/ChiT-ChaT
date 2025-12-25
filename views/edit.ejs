@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit msg</title>
+    <link rel="stylesheet" href="/form.css">
+</head>
+
+<body>
+    <u style="color: aliceblue; height: 2px;"><h3>Edit your Chat : <b> <%=chat._id%> </b></h3></u>
+    <br><br><br>
+    <p>This chat was</p><br>
+    <p> <b>Sent By :</b> <i><%=chat.from%></i></p>
+    <br>
+    <p> <b>Recieved By :</b> <i><%=chat.to%></i></p>
+    <br><br>
+    <form method="POST" action="/chats/<%=chat._id%>?_method=PUT">
+        <textarea name="newMsg" rows="7" cols="50"><%=chat.msg%></textarea>
+        <br><br><br>
+        <button>Update</button>
+    </form>
+</body>
+
+</html>

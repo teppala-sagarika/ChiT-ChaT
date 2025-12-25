@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChiT-ChaT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="heading">
+        <h3>All Our Chats!!</h3>
+        <form method="GET" action="/chats/new">
+            <button id="add">Add New Chat</button>
+        </form>
+    </div>
+    <%for (let chat of chats){%>
+        <div class="chatbox">
+            <p><b>SENT BY:</b> <i><%=chat.from%></i></p>
+            <div class="msg">
+                <p>
+                    <%=chat.msg%>
+                </p>
+                <br>
+                <form class="modifyBtns" method="GET" action="/chats/<%=chat._id%>/edit">
+                    <button id="edit">Edit</button> &nbsp;
+                </form>
+                <form class="modifyBtns" method="POST" action="/chats/<%=chat._id%>?_method=DELETE">
+                    <button id="delete">Delete</button>
+                </form>
+            </div>
+            <p><b>RECEIVED BY:</b> <i><%=chat.to%></i></p>
+            <hr style="height: 2px; background-color:black; border: none;">
+            <% if (chat.updated_at && chat.updated_at.getTime() !== chat.created_at.getTime()) { %>
+                <div class="timestamp">
+                    <span class="label"><b><u>Edited at:</u></b>&nbsp;&nbsp;&nbsp;</span>
+                    <span class="time"> <%=chat.updated_at.toString().split(" ")[4].slice(0,5)%> -
+                        <%=chat.updated_at.toString().split(" ").slice(0,4).join(" ")%></span>
+                </div>
+                <% } 
+                else { %>
+                    <div class="timestamp">
+                        <span class="label"><b><u>Created at:</u></b>&nbsp;&nbsp;&nbsp;</span>
+                        <span class="time">  <%=chat.created_at.toString().split(" ")[4].slice(0,5)%> -
+                            <%=chat.created_at.toString().split(" ").slice(0,4).join(" ")%></span>
+                    </div>
+                    <% } %>
+        </div>
+        <% } %>
+</body>
+
+</html>
